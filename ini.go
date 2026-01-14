@@ -107,8 +107,11 @@ func validateValue(s string) error {
 // Set adds or updates a key-value pair in a section. Returns error if validation fails.
 func (ini *Ini) Set(section, key, value string) error {
 	// Validate inputs
-	if err := validateKey(section); err != nil {
-		return fmt.Errorf("invalid section: %w", err)
+	// Section can be empty (default section)
+	if section != "" {
+		if err := validateKey(section); err != nil {
+			return fmt.Errorf("invalid section: %w", err)
+		}
 	}
 	if err := validateKey(key); err != nil {
 		return fmt.Errorf("invalid key: %w", err)

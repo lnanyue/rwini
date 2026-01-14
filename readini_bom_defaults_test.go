@@ -2,7 +2,6 @@ package main
 
 import (
 	"bytes"
-	"io/ioutil"
 	"os"
 	"strings"
 	"testing"
@@ -13,9 +12,9 @@ func init() {
 }
 
 // Helper to create a temp ini file with given content
-func writeTempIni(t *testing.T, content string) string {
+func writeTempIniWithBOM(t *testing.T, content string) string {
 	t.Helper()
-	f, err := ioutil.TempFile("", "test-*.ini")
+	f, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("temp file create failed: %v", err)
 	}
@@ -28,7 +27,7 @@ func writeTempIni(t *testing.T, content string) string {
 
 func TestParseIni_BOM_FirstLine(t *testing.T) {
 	content := "\uFEFF[Section]\nkey = value\n"
-	path := writeTempIni(t, content)
+	path := writeTempIniWithBOM(t, content)
 	f, err := os.Open(path)
 	if err != nil {
 		t.Fatalf("open test file: %v", err)

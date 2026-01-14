@@ -3,9 +3,7 @@ package main
 import (
 	"bytes"
 	"fmt"
-	"io/ioutil"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -14,7 +12,7 @@ import (
 // TestCLIReadOperation tests the CLI read operation
 func TestCLIReadOperation(t *testing.T) {
 	// Create a temporary INI file
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -41,7 +39,7 @@ func TestCLIReadOperation(t *testing.T) {
 // TestCLIWriteOperation tests the CLI write operation
 func TestCLIWriteOperation(t *testing.T) {
 	// Create a temporary INI file
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -75,7 +73,7 @@ func TestCLIWriteOperation(t *testing.T) {
 
 // TestCLIMultipleOperations tests multiple read/write operations
 func TestCLIMultipleOperations(t *testing.T) {
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -124,7 +122,7 @@ func TestCLIMultipleOperations(t *testing.T) {
 
 // TestCLIErrorHandling tests error handling
 func TestCLIErrorHandling(t *testing.T) {
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -153,7 +151,7 @@ func TestCLIErrorHandling(t *testing.T) {
 
 // TestCLISpecialCharacters tests handling of special characters
 func TestCLISpecialCharacters(t *testing.T) {
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -204,7 +202,7 @@ func TestCLISpecialCharacters(t *testing.T) {
 
 // TestCLILargeFile tests handling of large INI files
 func TestCLILargeFile(t *testing.T) {
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -232,8 +230,8 @@ func TestCLILargeFile(t *testing.T) {
 
 	// Verify some random entries
 	tests := []struct {
-		section string
-		key     string
+		section  string
+		key      string
 		expected string
 	}{
 		{"Section0", "key0", "value0_0"},
@@ -261,7 +259,7 @@ func TestCLIFileNotFound(t *testing.T) {
 
 // TestCLIEmptyFile tests handling of empty files
 func TestCLIEmptyFile(t *testing.T) {
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -284,7 +282,7 @@ func TestCLIEmptyFile(t *testing.T) {
 
 // TestCLIMixedContent tests mixed valid and invalid content
 func TestCLIMixedContent(t *testing.T) {
-	tmpFile, err := ioutil.TempFile("", "test-*.ini")
+	tmpFile, err := os.CreateTemp("", "test-*.ini")
 	if err != nil {
 		t.Fatalf("Failed to create temp file: %v", err)
 	}
@@ -310,8 +308,8 @@ key4 = value4
 
 	// Verify valid entries are parsed despite invalid lines
 	validEntries := []struct {
-		section string
-		key     string
+		section  string
+		key      string
 		expected string
 	}{
 		{"Valid", "key1", "value1"},
@@ -332,7 +330,7 @@ key4 = value4
 // TestEndToEnd tests a complete workflow
 func TestEndToEnd(t *testing.T) {
 	// Create initial config
-	tmpDir, err := ioutil.TempDir("", "test-config-")
+	tmpDir, err := os.MkdirTemp("", "test-config-")
 	if err != nil {
 		t.Fatalf("Failed to create temp dir: %v", err)
 	}
@@ -368,8 +366,8 @@ func TestEndToEnd(t *testing.T) {
 	configFile.Close()
 
 	tests := []struct {
-		section string
-		key     string
+		section  string
+		key      string
 		expected string
 	}{
 		{"Database", "host", "localhost"},
